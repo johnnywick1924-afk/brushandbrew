@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brush & Brew — Paint. Sip. Create.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           Brush & Brew — built on TemplateMo 612 Parallax Starter structure
+           ========================================================================== */
+
+        :root {
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Jost', sans-serif;
+            --white: #ffffff;
+            --white-90: rgba(255,255,255,0.9);
+            --white-70: rgba(255,255,255,0.7);
+            --white-40: rgba(255,255,255,0.4);
+            --white-20: rgba(255,255,255,0.2);
+            --cream: #fdf6ee;
+            --warm-dark: #1c1410;
+            --terracotta: #c4673a;
+            --dusty-rose: #d4907a;
+            --sage: #7a9e8a;
+            --coffee: #6b3f2a;
+            --nav-bg: rgba(20,12,8,0.3);
+            --nav-bg-scrolled: rgba(20,12,8,0.92);
+            --transition-smooth: 0.3s ease;
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--warm-dark);
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ── NAVIGATION ── */
+        #nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background var(--transition-smooth);
+        }
+        #nav.scrolled { background: var(--nav-bg-scrolled); }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 75px;
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo .brush-icon { color: var(--terracotta); font-style: italic; }
+        .nav-links { list-style: none; display: flex; gap: 40px; }
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--white-70);
+            transition: color var(--transition-smooth);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+
+        /* Mobile Toggle */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .nav-toggle span {
+            display: block; width: 24px; height: 1.5px;
+            background: var(--white);
+            transition: all var(--transition-smooth);
+        }
+
+        /* ── PARALLAX SECTIONS (exact same engine as original) ── */
+        .parallax-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .parallax-bg {
+            position: absolute;
+            top: -50%; left: 0;
+            width: 100%; height: 200%;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            will-change: transform;
+            transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+            z-index: 0;
+        }
+        .parallax-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .overlay-hero    { background: linear-gradient(to bottom, rgba(20,10,6,0.5) 0%, rgba(20,10,6,0.35) 50%, rgba(20,10,6,0.6) 100%); }
+        .overlay-about   { background: rgba(20,10,6,0.52); }
+        .overlay-classes { background: rgba(20,10,6,0.6); }
+        .overlay-gallery { background: rgba(20,10,6,0.45); }
+        .overlay-contact { background: linear-gradient(rgba(20,10,6,0.65), rgba(20,10,6,0.55)); }
+
+        .section-content {
+            position: relative;
+            z-index: 2;
+            max-width: 980px;
+            width: 100%;
+            padding: 110px 40px;
+            text-align: center;
+        }
+
+        /* ── TYPOGRAPHY ── */
+        .section-title {
+            font-family: var(--font-heading);
+            font-weight: 300;
+            font-size: clamp(40px, 7vw, 72px);
+            letter-spacing: 4px;
+            color: var(--white);
+            margin-bottom: 18px;
+            line-height: 1.1;
+        }
+        .section-title em {
+            font-style: italic;
+            color: var(--dusty-rose);
+            font-weight: 300;
+        }
+        .hero-title {
+            font-size: clamp(52px, 10vw, 100px);
+            letter-spacing: 2px;
+            font-weight: 300;
+            line-height: 1.0;
+        }
+        .section-subtitle {
+            font-family: var(--font-body);
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--white-70);
+            margin-bottom: 40px;
+        }
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 20px;
+        }
+
+        /* ── HERO ── */
+        #home .section-content { padding-top: 140px; }
+        .hero-tagline {
+            font-family: var(--font-heading);
+            font-size: clamp(18px, 3vw, 26px);
+            font-style: italic;
+            font-weight: 300;
+            color: var(--white-70);
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+        .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding: 16px 48px;
+            transition: all var(--transition-smooth);
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--terracotta);
+            color: var(--white);
+            border: 1px solid var(--terracotta);
+        }
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--terracotta);
+        }
+        .btn-outline {
+            border: 1px solid var(--white-40);
+            color: var(--white);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--warm-dark);
+        }
+
+        /* scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--white-40);
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 45px;
+            background: linear-gradient(to bottom, var(--terracotta), transparent);
+            animation: scrollLine 1.8s ease-in-out infinite;
+        }
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ── ABOUT ── */
+        .about-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 900px;
+            margin: 40px auto 0;
+            text-align: left;
+        }
+        .about-col {
+            background: rgba(255,255,255,0.06);
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-top: 3px solid var(--terracotta);
+        }
+        .about-col p {
+            font-size: 16px;
+            color: var(--white-90);
+            margin-bottom: 18px;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+        .about-col p:last-child { margin-bottom: 0; }
+        .about-col-title {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-style: italic;
+            color: var(--dusty-rose);
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+        .about-thumb {
+            width: 100%; aspect-ratio: 4/3;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .about-thumb img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .about-col:hover .about-thumb img { transform: scale(1.04); }
+
+        /* ── CLASSES ── */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 50px;
+        }
+        .class-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 44px 32px;
+            text-align: center;
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .class-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 2px;
+            background: var(--terracotta);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .class-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-4px); }
+        .class-card:hover::after { transform: scaleX(1); }
+        .class-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .class-card h3 {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+            color: var(--white);
+        }
+        .class-card p {
+            font-size: 14px;
+            color: var(--white-70);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .class-price {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            color: var(--terracotta);
+            font-style: italic;
+        }
+        .class-price span {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--white-40);
+            font-style: normal;
+        }
+
+        /* ── GALLERY ── */
+        .gallery-intro {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 17px;
+            color: var(--white-90);
+            line-height: 1.9;
+        }
+        .gallery-mosaic {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 220px 220px;
+            gap: 6px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .gallery-mosaic .g-item {
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-mosaic .g-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .gallery-mosaic .g-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        .gallery-mosaic .g-item:hover img { transform: scale(1.08); }
+        .g-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(196,103,58,0);
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .g-overlay-text {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-style: italic;
+            color: #fff;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.3s;
+        }
+        .g-item:hover .g-overlay { background: rgba(196,103,58,0.25); }
+        .g-item:hover .g-overlay-text { opacity: 1; transform: scale(1); }
+
+        /* stats bar */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            margin-top: 50px;
+            padding-top: 45px;
+            border-top: 1px solid var(--white-20);
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 46px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--dusty-rose);
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--white-70);
+        }
+
+        /* ── CONTACT ── */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 900px;
+            margin: 40px auto 0;
+            text-align: left;
+        }
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            font-size: 15px;
+            color: var(--white-70);
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .contact-detail-icon { font-size: 18px; margin-top: 2px; }
+        .contact-detail-text { font-size: 14px; color: var(--white-70); line-height: 1.6; }
+        .contact-detail-text strong { color: var(--white); display: block; font-weight: 400; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+
+        /* WhatsApp button */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 30px;
+            margin-top: 24px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: var(--font-body);
+            font-weight: 400;
+            transition: all var(--transition-smooth);
+        }
+        .whatsapp-btn:hover { background: #1da851; transform: translateY(-2px); }
+        .whatsapp-svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+        /* Contact form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .form-row { display: flex; gap: 16px; }
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: var(--white);
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-bottom: 1px solid rgba(255,255,255,0.35);
+            padding: 15px 18px;
+            outline: none;
+            transition: border-color var(--transition-smooth);
+            appearance: none;
+        }
+        .contact-form select option { background: #2a1810; color: #fff; }
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder { color: var(--white-40); }
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus { border-bottom-color: var(--terracotta); }
+        .contact-form textarea { resize: vertical; min-height: 110px; }
+        .btn-submit {
+            font-family: var(--font-body);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--terracotta);
+            border: 1px solid var(--terracotta);
+            padding: 16px 40px;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: all var(--transition-smooth);
+        }
+        .btn-submit:hover { background: transparent; color: var(--terracotta); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0e0906;
+            padding: 50px 40px 30px;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white-70);
+            margin-bottom: 16px;
+        }
+        .footer-logo em { color: var(--terracotta); font-style: normal; }
+        .footer-tagline {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--white-40);
+            margin-bottom: 30px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        .footer-links a {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white-40);
+            transition: color var(--transition-smooth);
+        }
+        .footer-links a:hover { color: var(--terracotta); }
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(255,255,255,0.2);
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 24px;
+        }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 991px) {
+            .classes-grid { grid-template-columns: repeat(2,1fr); }
+            .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+            .stats-row { gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            .nav-toggle { display: flex; }
+            .nav-links {
+                position: fixed; top: 0; left: 0;
+                width: 100%; height: 100vh;
+                background: rgba(14,9,6,0.97);
+                flex-direction: column;
+                align-items: center; justify-content: flex-start;
+                gap: 28px; padding: 110px 30px 60px;
+                overflow-y: auto;
+                opacity: 0; visibility: hidden;
+                transition: all 0.4s ease;
+            }
+            .nav-links.open { opacity: 1; visibility: visible; }
+            .nav-links a { font-size: 13px; letter-spacing: 5px; }
+            .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+            .nav-toggle.active span:nth-child(2) { opacity: 0; }
+            .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+            .parallax-bg { top: 0; height: 100%; }
+            .about-cols { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+            .classes-grid { grid-template-columns: 1fr; gap: 24px; }
+            .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .gallery-mosaic .g-item:nth-child(1) { grid-column: span 2; height: 250px; }
+            .gallery-mosaic .g-item { height: 180px; }
+            .stats-row { flex-direction: column; gap: 28px; }
+            .form-row { flex-direction: column; }
+            .btn-submit { align-self: stretch; text-align: center; }
+            .hero-ctas { flex-direction: column; align-items: center; }
+            .nav-container { padding: 0 24px; }
+        }
+        @media (max-width: 480px) {
+            .section-content { padding: 90px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="nav">
+    <div class="nav-container">
+        <a href="#home" class="nav-logo">Brush <span class="brush-icon">&</span> Brew</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#classes">Classes</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Book Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ── SECTION 1: HERO ── -->
+<section id="home" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.5"
+         style="background-image: url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1800&q=80')">
+    </div>
+    <!-- warm painterly overlay -->
+    <div class="parallax-overlay overlay-hero"></div>
+    <div class="section-content">
+        <p class="eyebrow">Paint · Sip · Create</p>
+        <h1 class="section-title hero-title">Brush<br><em>&amp; Brew</em></h1>
+        <p class="hero-tagline">Where every stroke tells a story,<br>and every cup sparks creativity.</p>
+        <div class="hero-ctas">
+            <a href="#classes" class="btn btn-primary">Book a Class</a>
+            <a href="#gallery" class="btn btn-outline">View Gallery</a>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+</section>
+
+<!-- ── SECTION 2: ABOUT ── -->
+<section id="about" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.45"
+         style="background-image: url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=1800&q=80')">
+    </div>
+    <div class="parallax-overlay overlay-about"></div>
+    <div class="section-content reveal">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="section-title">More Than a <em>Class</em></h2>
+        <p class="section-subtitle">A place to gather, create &amp; connect</p>
+        <div class="about-cols">
+            <div class="about-col">
+                <div class="about-thumb">
+                    <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=700&q=80" alt="Painting class">
+                </div>
+                <div class="about-col-title">Hello, I'm your host!</div>
+                <p>I started Brush &amp; Brew because I believe creativity should feel joyful, not intimidating. Whether you've never touched a brush or you paint every day — you belong here.</p>
+                <p>Every session is guided step by step, so you leave with a painting you're genuinely proud of, new friends, and a very happy heart (and coffee in hand).</p>
+            </div>
+            <div class="about-col">
+                <div class="about-thumb">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80" alt="Coffee and art">
+                </div>
+                <div class="about-col-title">The Vibe</div>
+                <p>We host our sessions at beautiful local venues — think warm lighting, great coffee, good music, and a table full of paint and laughter. It's part art studio, part café, all good energy.</p>
+                <p>Perfect for girls' nights, birthday celebrations, team get-togethers, or just a slow Saturday morning with yourself and a cappuccino.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── SECTION 3: CLASSES ── -->
+<section id="classes" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.55"
+         style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80')">
+    </div>
+    <div class="parallax-overlay overlay-classes"></div>
+    <div class="section-content reveal">
+        <p class="eyebrow">What We Offer</p>
+        <h2 class="section-title">Choose Your <em>Session</em></h2>
+        <p class="section-subtitle">All skill levels welcome · All materials included</p>
+        <div class="classes-grid">
+            <div class="class-card">
+                <span class="class-icon">🎨</span>
+                <h3>Open Sip &amp; Paint</h3>
+                <p>A guided group session for anyone and everyone. Follow along, laugh a lot, and walk away with your own masterpiece.</p>
+                <div class="class-price">R350 <span>/ person · incl. coffee</span></div>
+            </div>
+            <div class="class-card">
+                <span class="class-icon">🎂</span>
+                <h3>Private Celebrations</h3>
+                <p>Birthdays, bachelorettes, baby showers — we turn your event into an unforgettable painted memory. Custom theme included.</p>
+                <div class="class-price">From R2 800 <span>/ group of 8</span></div>
+            </div>
+            <div class="class-card">
+                <span class="class-icon">👩‍💼</span>
+                <h3>Corporate &amp; Teams</h3>
+                <p>A creative break that actually works. Team building through art — relaxed, fun, and surprisingly revealing of hidden talent.</p>
+                <div class="class-price">Custom <span>/ pricing</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── SECTION 4: GALLERY ── -->
+<section id="gallery" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.5"
+         style="background-image: url('https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1800&q=80')">
+    </div>
+    <div class="parallax-overlay overlay-gallery"></div>
+    <div class="section-content reveal">
+        <p class="eyebrow">Student Work</p>
+        <h2 class="section-title">The <em>Gallery</em></h2>
+        <p class="gallery-intro">Every painting in here was made by someone who said "I can't draw" — look at them now. This is what a good session does.</p>
+        <div class="gallery-mosaic">
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=900&q=80" alt="Painting 1">
+                <div class="g-overlay"><span class="g-overlay-text">Florals Session</span></div>
+            </div>
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&q=80" alt="Painting 2">
+                <div class="g-overlay"><span class="g-overlay-text">Abstract Night</span></div>
+            </div>
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&q=80" alt="Painting 3">
+                <div class="g-overlay"><span class="g-overlay-text">Watercolour</span></div>
+            </div>
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=600&q=80" alt="Painting 4">
+                <div class="g-overlay"><span class="g-overlay-text">Sunset Palette</span></div>
+            </div>
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1495195134817-aeb325a55b65?w=600&q=80" alt="Coffee vibes">
+                <div class="g-overlay"><span class="g-overlay-text">Café &amp; Canvas</span></div>
+            </div>
+        </div>
+        <div class="stats-row">
+            <div class="stat-item">
+                <span class="stat-number">400+</span>
+                <span class="stat-label">Happy Painters</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">60+</span>
+                <span class="stat-label">Sessions Hosted</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">No Experience Needed</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── SECTION 5: CONTACT ── -->
+<section id="contact" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.5"
+         style="background-image: url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1800&q=80')">
+    </div>
+    <div class="parallax-overlay overlay-contact"></div>
+    <div class="section-content reveal">
+        <p class="eyebrow">Let's Create Together</p>
+        <h2 class="section-title">Book a <em>Session</em></h2>
+        <p class="section-subtitle">Send a message or chat with us on WhatsApp</p>
+        <div class="contact-layout">
+            <div class="contact-info">
+                <h3>We'd love to have you!</h3>
+                <p>Whether you're booking for yourself, planning a party, or just curious — reach out and we'll sort out all the details.</p>
+                <div class="contact-detail">
+                    <span class="contact-detail-icon">📍</span>
+                    <div class="contact-detail-text">
+                        <strong>Location</strong>
+                        Hosted at rotating venues —<br>Johannesburg &amp; surrounds
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-icon">📅</span>
+                    <div class="contact-detail-text">
+                        <strong>Sessions</strong>
+                        Weekends &amp; select weekday evenings
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-icon">✉️</span>
+                    <div class="contact-detail-text">
+                        <strong>Email</strong>
+                        hello@brushandbrew.co.za
+                    </div>
+                </div>
+                <a href="https://wa.me/27600000000?text=Hi%20Brush%20%26%20Brew!%20I'd%20love%20to%20book%20a%20session%20🎨" class="whatsapp-btn" target="_blank" rel="noopener">
+                    <svg class="whatsapp-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Chat on WhatsApp
+                </a>
+            </div>
+
+            <form id="contactForm" class="contact-form" name="booking-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="booking-enquiry">
+                <p style="display:none"><input name="bot-field"></p>
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Your name" required>
+                    <input type="email" name="email" placeholder="Email address" required>
+                </div>
+                <select name="session-type" required>
+                    <option value="" disabled selected>Session type…</option>
+                    <option>Open Sip &amp; Paint</option>
+                    <option>Private Birthday / Celebration</option>
+                    <option>Corporate / Team Building</option>
+                    <option>Other / Just curious</option>
+                </select>
+                <input type="text" name="preferred-date" placeholder="Preferred date or weekend">
+                <textarea name="message" placeholder="Tell us a bit more — group size, occasion, questions…" rows="4"></textarea>
+                <button type="submit" class="btn-submit">Send Enquiry</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="footer-logo">Brush <em>&</em> Brew</div>
+    <p class="footer-tagline">Paint · Sip · Create · Connect</p>
+    <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Book Now</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Brush &amp; Brew · Made with 🎨 &amp; ☕</p>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var nav        = document.getElementById('nav');
+    var navToggle  = document.getElementById('navToggle');
+    var navLinks   = document.getElementById('navLinks');
+    var navItems   = document.querySelectorAll('.nav-links a');
+    var sections   = document.querySelectorAll('.parallax-section');
+    var parallaxBgs = document.querySelectorAll('.parallax-bg');
+    var revealEls  = document.querySelectorAll('.reveal');
+
+    // --- Detect mobile ---
+    var isMobile = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+                   || window.innerWidth <= 768;
+
+    // ── Parallax Engine (identical logic to TemplateMo 612) ──
+    var ticking = false;
+
+    function updateParallax() {
+        if (isMobile) return;
+        var scrollTop    = window.pageYOffset;
+        var windowHeight = window.innerHeight;
+
+        parallaxBgs.forEach(function (bg) {
+            var section = bg.parentElement;
+            var rect    = section.getBoundingClientRect();
+            if (rect.bottom < -300 || rect.top > windowHeight + 300) return;
+
+            var speed          = parseFloat(bg.getAttribute('data-speed')) || 0.5;
+            var sectionCenterY = rect.top + rect.height / 2;
+            var viewportCenterY = windowHeight / 2;
+            var offset         = sectionCenterY - viewportCenterY;
+            var totalTravel    = windowHeight + rect.height;
+            var normalized     = offset / (totalTravel / 2);
+            normalized         = Math.max(-1, Math.min(1, normalized));
+            var translateY     = normalized * windowHeight * speed;
+            bg.style.transform = 'translate3d(0,' + translateY.toFixed(1) + 'px,0)';
+        });
+        ticking = false;
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            window.requestAnimationFrame(updateParallax);
+            ticking = true;
+        }
+    }
+
+    if (!isMobile) {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateParallax();
+    }
+
+    window.addEventListener('resize', function () {
+        isMobile = window.innerWidth <= 768;
+        if (!isMobile) { updateParallax(); }
+        else { parallaxBgs.forEach(function (bg) { bg.style.transform = 'translate3d(0,0,0)'; }); }
+    });
+
+    // ── Nav scroll effect ──
+    window.addEventListener('scroll', function () {
+        nav.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    // ── Mobile toggle ──
+    navToggle.addEventListener('click', function () {
+        navToggle.classList.toggle('active');
+        navLinks.classList.toggle('open');
+    });
+    navItems.forEach(function (link) {
+        link.addEventListener('click', function () {
+            navToggle.classList.remove('active');
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // ── Active link ──
+    function updateActiveLink() {
+        var scrollPos = window.scrollY + window.innerHeight / 3;
+        sections.forEach(function (section) {
+            var id = section.getAttribute('id');
+            if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                navItems.forEach(function (link) {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                });
+            }
+        });
+    }
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    updateActiveLink();
+
+    // ── Scroll reveal ──
+    function checkReveal() {
+        var wh = window.innerHeight;
+        revealEls.forEach(function (el) {
+            if (el.getBoundingClientRect().top < wh - 100) el.classList.add('visible');
+        });
+    }
+    window.addEventListener('scroll', checkReveal, { passive: true });
+    checkReveal();
+
+    // ── Contact form ──
+    var form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = form.querySelector('.btn-submit');
+            btn.textContent = 'Message Sent! 🎨';
+            btn.style.background = '#7a9e8a';
+            btn.style.borderColor = '#7a9e8a';
+            setTimeout(function () {
+                btn.textContent = 'Send Enquiry';
+                btn.style.background = '';
+                btn.style.borderColor = '';
+                form.reset();
+            }, 3000);
+        });
+    }
+
+})();
+</script>
+</body>
+</html>
